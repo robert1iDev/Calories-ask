@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>NutriCount — Food & Nutrition Tracker</title>
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo">N</div>NutriCount</div><div class="tag">Responsive nutrition tracker</div></header>
+<section class="hero"><div><h1>Know what’s in your food.</h1><p>Search foods, enter the amount you eat, and calculate calories, protein, carbs and fat. Track meals throughout your day.</p></div><div class="hero-icon">🥗</div></section>
+<div class="layout">
+<main>
+<section class="panel">
+<h2>Find a food</h2><p class="sub">Search a food or packaged product. Choose the closest matching entry.</p>
+<div class="searchrow"><input id="query" class="field" placeholder="Try: chicken breast, banana, rice…" autocomplete="off"><button id="searchBtn" class="btn">Search food</button></div>
+<div class="hint">Food search uses Open Food Facts. Coverage and nutrient completeness vary by product and country.</div>
+<div id="results" class="results"></div>
+<div id="selected" class="selected">
+<strong id="foodName">Selected food</strong><div class="hint" id="foodSource"></div>
+<div class="formgrid">
+<div><label class="label" for="amount">Amount</label><input id="amount" class="field" type="number" min="0.01" step="any" value="100"></div>
+<div><label class="label" for="unit">Unit</label><select id="unit" class="field"><option value="g">grams (g)</option><option value="kg">kilograms (kg)</option><option value="oz">ounces (oz)</option><option value="lb">pounds (lb)</option><option value="serving">serving*</option></select></div>
+<div><label class="label" for="meal">Add to meal</label><select id="meal" class="field"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div>
+</div>
+<div class="hint" id="servingHint">*Serving uses the product serving size when supplied; otherwise use grams.</div>
+<div class="nutrition" id="nutrition"></div>
+<button id="addBtn" class="btn" style="width:100%;margin-top:13px">＋ Add to food diary</button>
+</div>
+</section>
+<section class="panel">
+<h2>Food diary</h2><p class="sub">Your meals and daily nutrition totals, saved on this device.</p>
+<div class="meal-tabs" id="tabs"><button class="tab active" data-meal="All">All meals</button><button class="tab" data-meal="Breakfast">Breakfast</button><button class="tab" data-meal="Lunch">Lunch</button><button class="tab" data-meal="Dinner">Dinner</button><button class="tab" data-meal="Snacks">Snacks</button></div>
+<div id="diary"><div class="empty">No foods added yet. Search for a food to get started.</div></div>
+</section>
+</main>
+<aside>
+<section class="panel">
+<h2>Today's nutrition</h2><p class="sub">Totals from foods in your diary.</p>
+<div class="summary"><div class="summarytop"><div><div class="hint">Calories consumed</div><div class="calories" id="totalKcal">0 <span style="font-size:14px;font-weight:600">kcal</span></div></div><div style="font-size:28px">🔥</div></div><label class="label" for="goal" style="margin-top:12px">Daily calorie goal</label><input id="goal" class="field" type="number" min="1" value="2000"><div class="progress"><i id="bar"></i></div><div class="macroline"><span id="goalText">0 / 2,000 kcal</span><span id="percent">0%</span></div></div>
+<div style="margin-top:14px"><div class="macroline"><span>Protein</span><b id="totalP">0 g</b></div><div class="macroline"><span>Carbohydrates</span><b id="totalC">0 g</b></div><div class="macroline"><span>Fat</span><b id="totalF">0 g</b></div><div class="macroline"><span>Fiber</span><b id="totalFiber">0 g</b></div><div class="macroline"><span>Sugars</span><b id="totalSugar">0 g</b></div></div>
+</section>
+<section class="panel"><h2>How calculations work</h2><p class="sub">Nutrition is scaled from the selected database record.</p><div style="font-size:13px;color:#475467;background:#f6f8fa;border-radius:12px;padding:13px">Nutrient for amount eaten = nutrient per 100 g × (weight in grams ÷ 100)</div><div class="notice">Important: values depend on the exact food, brand, cut and preparation. This app does not yet contain every food. Missing nutrients are shown as unavailable, not assumed to be zero. Verify entries for medical or clinical diets.</div></section>
+<button id="clearBtn" class="btn secondary" style="width:100%">Clear today's diary</button>
+</aside>
+</div>
+<div class="footer">NutriCount • Nutrition estimates are informational, not medical advice.</div>
+</div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
